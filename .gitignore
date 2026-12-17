@@ -1,0 +1,6 @@
+web/
+*.apk
+*.exe
+*.keystore
+*.jks
+*.pfx
