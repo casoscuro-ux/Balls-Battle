@@ -12,3 +12,5 @@ footer{display:flex;gap:20px;justify-content:center;padding:24px;border-top:1px 
 .cta{display:inline-block;background:var(--hi);color:#1a1405;text-decoration:none;font-weight:600;padding:14px 40px;border-radius:12px;font-size:18px}
 .note{border:1px solid #f5cf3f55;background:#f5cf3f14;border-radius:12px;padding:14px 16px;margin:16px 0}
 footer .fan{opacity:.6;font-size:.85em;flex-basis:100%}
+
+.dl{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:#f5cf3f;color:#1b1406;font-weight:700;text-decoration:none}.btn:hover{background:#ffdc5a}
