@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Discord · Balls Battle</title><meta name="theme-color" content="#070b16"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="legal.css">
+<style>main{max-width:480px;text-align:center}.st{font-size:20px;margin:24px 0 8px}</style></head>
+<body><header><a class="brand" href="./"><img src="logo.svg" alt="Balls Battle" width="88" height="56"></a></header>
+<main><h1>Entrar con Discord</h1><p class="st" id="st">Conectando…</p><p class="m" id="m"></p></main>
+<script>
+// Pasa la sesión de Discord al juego. Los datos viajan solo en el fragmento (#), que no llega a GitHub,
+// y el servidor los entrega una sola vez a la app que abrió esta página.
+(async()=>{
+  const st=document.getElementById('st'),m=document.getElementById('m');
+  const en=!/^es\b/i.test(navigator.language||'es');
+  const T=(es,e)=>en?e:es;
+  const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search);
+  history.replaceState(null,'',location.pathname);
+  const state=q.get('s')||'',at=h.get('access_token'),rt=h.get('refresh_token');
+  if(h.get('error')||!at||!rt||!/^[a-f0-9]{32}$/.test(state)){st.textContent=T('No se pudo entrar','Could not sign in');m.textContent=h.get('error_description')||T('Vuelve al juego e inténtalo otra vez','Go back to the game and try again');return}
+  try{
+    const r=await fetch('https://mfbjtvtvyocmiumdwcbv.supabase.co/functions/v1/account',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_g328uSsQRLwv2osFkhgoUw_LAgCrVe9'},body:JSON.stringify({op:'discord_put',state,access_token:at,refresh_token:rt})});
+    const j=await r.json();if(!j.ok)throw 0;
+    st.textContent=T('Listo','Done');m.textContent=T('Ya puedes cerrar esta página y volver al juego','You can close this page and go back to the game');
+  }catch(e){st.textContent=T('No se pudo entrar','Could not sign in');m.textContent=T('Vuelve al juego e inténtalo otra vez','Go back to the game and try again')}
+})();
+</script></body></html>
